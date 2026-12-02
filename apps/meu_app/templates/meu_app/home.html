@@ -1,0 +1,22 @@
+{% load static %}
+<img src="{% static 'meu_app/logo.png' %}" width="120">
+<h1>Triforce Eventos</h1>
+<h1>Eventos Cadastrados</h1>
+{% if user.is_authenticated %}
+<p>Ola, {{ user.username }} | <a href="/admin/logout/">Sair</a></p>
+<a href="/criar/">+ Novo Evento</a>
+{% else %}
+<a href="/admin/login/">Fazer Login para Cadastrar</a>
+{% endif %}
+<hr>
+{% for e in eventos %}
+<div>
+<b>{{ e.nome }}</b> - {{ e.data }} - {{ e.local }} - {{ e.vagas }} vagas<br>
+{{ e.descricao }}<br>
+<small>por {{ e.criado_por }}</small>
+{% if user == e.criado_por %} <a href="/excluir/{{ e.id }}/">Excluir</a>{% endif %}
+</div>
+<hr>
+{% empty %}
+<p>Nenhum evento ainda.</p>
+{% endfor %}
