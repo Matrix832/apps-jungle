@@ -1,0 +1,16 @@
+{% load static %}
+<h1><img src="{% static 'meu_app/logo.png' %}" style="width: 50px;"> Painel ADM ⚡</h1>
+<p>Olá ADM, <b>{{ user.username }}</b> | <a href="/">Voltar</a></p>
+
+<h2>👥 Todos os Usuários: {{ todos_usuarios.count }}</h2>
+{% for u in todos_usuarios %}
+  <p>👤 {{ u.username }} - Entrou em: {{ u.date_joined }}</p>
+{% endfor %}
+
+<hr>
+<h2>📅 Todos os Eventos: {{ todos_eventos.count }}</h2>
+{% for evento in todos_eventos %}
+  <p>📅 {{ evento.titulo }} - Criado por: <b>{{ evento.criado_por.username }}</b></p>
+{% empty %}
+  <p>Nenhum evento ainda.</p>
+{% endfor %}

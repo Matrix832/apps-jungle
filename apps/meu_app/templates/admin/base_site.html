@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} | Triforce Eventos{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">⚡ TRIFORCE EVENTOS</a></h1>
+{% endblock %}
+{% block extrastyle %}
+<style>
+#header{background:#111111 !important}
+#header a, #site-name a{color:#FFCC00 !important;font-weight:bold;font-size:22px;text-transform:uppercase}
+.module h2, .module caption, .inline-group h2{background:#FFCC00 !important;color:#111 !important}
+div.breadcrumbs{background:#FFCC00 !important;color:#111 !important}
+div.breadcrumbs a{color:#111 !important}
+.button, input[type=submit], input[type=button], .submit-row input, a.button{background:#FFCC00 !important;color:#111 !important;font-weight:bold}
+</style>
+{% endblock %}

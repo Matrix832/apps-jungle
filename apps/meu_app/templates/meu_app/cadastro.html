@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Cadastro - Triforce</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;display:flex;justify-content:center;padding:40px}
+.box{background:#1c1c1c;padding:30px;border-radius:10px;width:100%;max-width:350px;text-align:center;border:2px solid #FFCC00}
+input{width:100%;padding:10px;margin:8px 0;border-radius:5px;border:none;box-sizing:border-box}
+button{background:#FFCC00;color:#111;font-weight:bold;padding:12px;width:100%;border:none;border-radius:5px;cursor:pointer}
+a{color:#FFCC00}
+</style></head>
+<body><div class="box">
+<h2>Criar Conta</h2>
+<form method="post">{% csrf_token %}
+<input type="text" name="username" placeholder="Usuário" required>
+<input type="password" name="password1" placeholder="Senha" required>
+<input type="password" name="password2" placeholder="Repita a senha" required>
+<button type="submit">CADASTRAR</button>
+</form>
+<p><a href="/login/">Já tem conta? Entrar</a></p>
+</div></body></html>
